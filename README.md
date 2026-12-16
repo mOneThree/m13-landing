@@ -21,6 +21,14 @@ Open `public/index.html` and find `ON_DOMAIN` and `ELSEWHERE` near the top of th
 
 ## Deploy
 
-Cloudflare Pages is connected to this repo. Every push to `main` publishes the `public/` folder to m13s.com within a minute or two. Pushes to other branches get their own preview address.
+Every push to `main` runs `.github/workflows/deploy.yml`, which uploads the `public/` folder to the existing Cloudflare Pages project (a Direct Upload project) with Wrangler. The new version is live on m13s.com about a minute later. You can also run it by hand from the Actions tab (Deploy to Cloudflare Pages → Run workflow).
 
-Cloudflare Pages settings: framework preset **None**, build command **empty**, build output directory **`public`**.
+It needs these in **Settings → Secrets and variables → Actions**:
+
+| Kind | Name | Value |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | A Cloudflare API token with **Account → Cloudflare Pages → Edit** |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID |
+| Variable | `CF_PAGES_PROJECT` | The Pages project's name |
+
+Until all three are set, the workflow skips the deploy and says so.
