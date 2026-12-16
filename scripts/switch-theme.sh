@@ -1,23 +1,30 @@
 #!/usr/bin/env bash
-# Makes one theme the live home page: copies public/themes/<id>/index.html to
-# public/index.html and records the id in public/theme.txt.
+# Makes one theme the live home page: copies public/themes/<folder>/index.html to
+# public/index.html and records the theme id in public/theme.txt.
+# Ids ending in "+" live in folders ending in "-plus" (bento+ -> public/themes/bento-plus/),
+# because a "+" in a web address can be read as a space.
 # Usage: scripts/switch-theme.sh <id>     (no id: list the themes and show the live one)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-themes=$(ls -1 public/themes)
+ids=$(ls -1 public/themes | sed 's/-plus$/+/')
 current=$(cat public/theme.txt 2>/dev/null || echo "none")
 
 if [ $# -eq 0 ]; then
   echo "Live theme: $current"
-  echo "Themes:"; for t in $themes; do echo "  $t"; done
+  echo "Themes:"; for t in $ids; do echo "  $t"; done
   exit 0
 fi
 
 id="$1"
-src="public/themes/$id/index.html"
+folder="$id"
+case "$id" in
+  *+) folder="${id%+}-plus" ;;
+  *-plus) id="${id%-plus}+" ;;
+esac
+src="public/themes/$folder/index.html"
 if [ ! -f "$src" ]; then
-  echo "No theme called '$id'. Themes: $(echo $themes)" >&2
+  echo "No theme called '$1'. Themes: $(echo $ids)" >&2
   exit 1
 fi
 

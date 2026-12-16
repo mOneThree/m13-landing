@@ -1,6 +1,6 @@
 # m13s.com landing page
 
-The temporary home page at **https://m13s.com**: a short intro and links to the projects published on the domain. It comes in five themes; one of them is live at a time.
+The temporary home page at **https://m13s.com**: a short intro and links to the projects published on the domain. It comes in nine themes; one of them is live at a time.
 
 ## Themes
 
@@ -11,6 +11,12 @@ The temporary home page at **https://m13s.com**: a short intro and links to the 
 | `terminal` | A terminal window listing the projects as a directory | https://m13s.com/themes/terminal/ |
 | `bento` | Light page with a grid of coloured tiles | https://m13s.com/themes/bento/ |
 | `swiss` | White, oversized black type, a red accent, ruled rows | https://m13s.com/themes/swiss/ |
+| `editorial+` | `editorial` with an engraved star-chart plate of M13 ("Fig. 1") | https://m13s.com/themes/editorial-plus/ |
+| `terminal+` | `terminal` with `cat m13.txt`: the cluster in twinkling text characters | https://m13s.com/themes/terminal-plus/ |
+| `bento+` | `bento` with a night-sky tile holding the turning cluster | https://m13s.com/themes/bento-plus/ |
+| `swiss+` | `swiss` with the cluster as a red halftone beside the title | https://m13s.com/themes/swiss-plus/ |
+
+The `+` themes keep their files in folders ending in `-plus` (`bento+` is `public/themes/bento-plus/`), because a `+` in a web address can be read as a space. The switch script accepts either spelling. Their animations stand still for visitors who ask their device to reduce motion.
 
 Every theme is always published at its preview address; `public/theme.txt` names the one at https://m13s.com.
 
@@ -40,7 +46,7 @@ All themes read one list: `public/projects.js`. Each entry is one project:
 |---|---|
 | `public/index.html` | The live home page: a copy of the active theme (made by the switch script; don't edit it by hand) |
 | `public/theme.txt` | The id of the live theme |
-| `public/themes/<id>/index.html` | Each theme: markup, styles and script in one file, no build step |
+| `public/themes/<folder>/index.html` | Each theme (`<id>`, or `<name>-plus` for `<name>+`): markup, styles and script in one file, no build step |
 | `public/projects.js` | The project list all themes read |
 | `public/_headers` | Security headers Cloudflare adds to every response |
 | `scripts/switch-theme.sh` | Makes a theme live |
