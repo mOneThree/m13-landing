@@ -7,7 +7,8 @@ The temporary home page at **https://m13s.com**: a short intro and links to the 
 | Path | What |
 |---|---|
 | `public/index.html` | The whole page: markup, styles and script in one file, no build step |
-| `public/_headers` | Security headers Cloudflare Pages adds to every response |
+| `public/_headers` | Security headers Cloudflare adds to every response |
+| `wrangler.jsonc` | Tells Cloudflare to publish `public/` |
 
 ## Edit the project list
 
@@ -21,14 +22,6 @@ Open `public/index.html` and find `ON_DOMAIN` and `ELSEWHERE` near the top of th
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which uploads the `public/` folder to the existing Cloudflare Pages project (a Direct Upload project) with Wrangler. The new version is live on m13s.com about a minute later. You can also run it by hand from the Actions tab (Deploy to Cloudflare Pages → Run workflow).
+This repo is connected to Cloudflare (Workers Builds). Every push to `main` runs `npx wrangler deploy`, which publishes the `public/` folder as set in `wrangler.jsonc`; the new version is live on m13s.com within a minute or two. Build logs and earlier versions are in the Cloudflare dashboard under Workers & Pages → m13-landing.
 
-It needs these in **Settings → Secrets and variables → Actions**:
-
-| Kind | Name | Value |
-|---|---|---|
-| Secret | `CLOUDFLARE_API_TOKEN` | A Cloudflare API token with **Account → Cloudflare Pages → Edit** |
-| Secret | `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID |
-| Variable | `CF_PAGES_PROJECT` | The Pages project's name |
-
-Until all three are set, the workflow skips the deploy and says so.
+The `name` in `wrangler.jsonc` must match the Worker's name in the dashboard.

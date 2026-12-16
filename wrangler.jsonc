@@ -1,0 +1,10 @@
+// Cloudflare Workers static site: publishes public/ (index.html and _headers).
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "m13-landing",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
