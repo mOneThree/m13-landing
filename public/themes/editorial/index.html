@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m13s — personal projects</title>
+<meta name="description" content="A small index of personal projects, experiments and tools.">
+<meta name="robots" content="noindex">
+<meta name="m13s-theme" content="editorial">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f6f1e7'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23231f1a'%3Em%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f6f1e7; --ink: #231f1a; --soft: #5a5245; --faint: #8a7f6c; --rule: #cfc6b5;
+    --accent: #a33b20; --open: #4f7342;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--paper); color: var(--ink); }
+  body { font-family: var(--serif); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  main { max-width: 760px; margin: 0 auto; padding: 9vh 28px 56px; }
+  .meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  h1 { font-weight: 400; font-size: clamp(72px, 16vw, 148px); line-height: .9; letter-spacing: -.035em; margin: 28px 0 14px; }
+  .dek { font-style: italic; font-size: clamp(19px, 2.6vw, 23px); color: var(--soft); max-width: 30em; }
+  .rule { border: 0; border-top: 2px solid var(--ink); margin: 48px 0 0; }
+  h2 { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 44px 0 6px; }
+  ol { list-style: none; padding: 0; }
+  li a { display: grid; grid-template-columns: 46px 1fr auto; gap: 4px 12px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+  li a:hover .title { color: var(--accent); }
+  li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .title { font-size: clamp(23px, 3.4vw, 30px); letter-spacing: -.01em; transition: color .15s; }
+  .state { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .state.public { color: var(--open); }
+  .blurb { grid-column: 2 / 4; color: var(--soft); font-size: 16px; max-width: 36em; }
+  .host { grid-column: 2 / 4; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .else li a { grid-template-columns: 46px 1fr auto; padding: 14px 0; }
+  .else .title { font-size: 20px; }
+  footer { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  @media (max-width: 520px) { li a, .else li a { grid-template-columns: 32px 1fr auto; } main { padding-top: 6vh; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span>No. 01 · <span id="year"></span></span><span>Work in progress</span></div>
+  <h1>m13s</h1>
+  <p class="dek">A small index of things I'm building, testing and tinkering with. The proper site is still being set.</p>
+  <hr class="rule">
+  <h2>On this domain</h2>
+  <ol id="onDomain"></ol>
+  <h2>Elsewhere</h2>
+  <ol id="elsewhere" class="else"></ol>
+  <footer><span>© <span id="year2"></span> m13s</span><span>Set in the system's serif</span></footer>
+</main>
+<script src="/projects.js"></script>
+<script>
+  const STATE = { public: "open", private: "private", code: "source" };
+  function render(id, items, withBlurb, offset) {
+    const ol = document.getElementById(id);
+    items.forEach((p, i) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+      const n = document.createElement("span"); n.className = "num"; n.textContent = String(offset + i + 1).padStart(2, "0");
+      const t = document.createElement("span"); t.className = "title"; t.textContent = p.name;
+      const s = document.createElement("span"); s.className = "state " + p.access; s.textContent = STATE[p.access] || p.access;
+      a.append(n, t, s);
+      if (withBlurb) { const b = document.createElement("span"); b.className = "blurb"; b.textContent = p.blurb; a.append(b); }
+      const h = document.createElement("span"); h.className = "host"; h.textContent = p.url.replace(/^https?:\/\//, "").replace(/^github\.com\/[^/]+\//, "github / ");
+      a.append(h);
+      li.append(a); ol.append(li);
+    });
+  }
+  render("onDomain", M13S.onDomain, true, 0);
+  render("elsewhere", M13S.elsewhere, false, M13S.onDomain.length);
+  const y = new Date().getFullYear();
+  document.getElementById("year").textContent = y;
+  document.getElementById("year2").textContent = y;
+</script>
+</body>
+</html>

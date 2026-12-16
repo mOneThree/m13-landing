@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m13s — personal projects</title>
+<meta name="description" content="Personal projects, experiments and tools.">
+<meta name="robots" content="noindex">
+<meta name="m13s-theme" content="swiss">
+<meta name="theme-color" content="#e10600">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e10600'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #ffffff; --ink: #0a0a0a; --grey: #8a8a8a; --red: #e10600;
+    --sans: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--paper); color: var(--ink); }
+  body { font-family: var(--sans); line-height: 1.35; -webkit-font-smoothing: antialiased; border-top: 14px solid var(--red); min-height: 100vh; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 28px 40px; }
+  h1 { font-size: clamp(120px, 30vw, 380px); font-weight: 700; line-height: .78; letter-spacing: -.075em; margin: 18px 0 0 -.06em; }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 34px 0 40px; font-size: 15px; }
+  .cols .red { color: var(--red); }
+  .label { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); }
+  .list { border-top: 6px solid var(--ink); }
+  .list a { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: baseline; padding: 18px 0; border-bottom: 2px solid var(--ink); color: inherit; text-decoration: none; }
+  .list a:hover { background: var(--ink); color: var(--paper); padding-left: 14px; padding-right: 14px; }
+  .list a:hover .note { color: #bbb; }
+  .list a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  .name { font-size: clamp(30px, 6vw, 64px); font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+  .note { font-family: var(--mono); font-size: 13px; color: var(--grey); text-align: right; }
+  .note .go { color: var(--red); }
+  .blurb { grid-column: 1 / 3; font-size: 15px; max-width: 46em; }
+  .also { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px; border-top: 2px solid var(--ink); padding-top: 14px; }
+  .also a { color: inherit; text-decoration: none; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .also a:hover { color: var(--red); }
+  .also small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--grey); letter-spacing: 0; margin-top: 4px; }
+  footer { display: flex; justify-content: space-between; margin-top: 56px; font-family: var(--mono); font-size: 12px; color: var(--grey); }
+  footer i { width: 12px; height: 12px; background: var(--red); display: inline-block; }
+  @media (max-width: 760px) {
+    main { padding: 18px 18px 32px; }
+    .cols, .also { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .list a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="label">Index / <span id="year"></span></div>
+  <h1>m13s</h1>
+  <div class="cols">
+    <span>Personal projects, experiments and tools.</span>
+    <span class="red">Work in progress.</span>
+    <span class="label" style="grid-column: span 2; align-self: end;">Projects on this domain ↓</span>
+  </div>
+  <nav class="list" id="onDomain" aria-label="Projects on this domain"></nav>
+  <div class="also" id="elsewhere"><span class="label">Elsewhere</span></div>
+  <footer><span>© <span id="year2"></span> m13s</span><i aria-hidden="true"></i></footer>
+</main>
+<script src="/projects.js"></script>
+<script>
+  const list = document.getElementById("onDomain");
+  for (const p of M13S.onDomain) {
+    const a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+    const n = document.createElement("span"); n.className = "name"; n.textContent = p.short;
+    const note = document.createElement("span"); note.className = "note";
+    note.textContent = p.slug + " · " + (p.access === "private" ? "private" : "open") + " ";
+    const go = document.createElement("span"); go.className = "go"; go.textContent = "→"; note.append(go);
+    const b = document.createElement("span"); b.className = "blurb"; b.textContent = p.blurb;
+    a.append(n, note, b); list.append(a);
+  }
+  const also = document.getElementById("elsewhere");
+  for (const p of M13S.elsewhere) {
+    const a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = p.short;
+    const s = document.createElement("small"); s.textContent = p.access === "code" ? "source code" : p.url.replace(/^https?:\/\//, "");
+    a.append(s); also.append(a);
+  }
+  const y = new Date().getFullYear();
+  document.getElementById("year").textContent = y;
+  document.getElementById("year2").textContent = y;
+</script>
+</body>
+</html>
