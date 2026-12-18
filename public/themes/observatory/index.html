@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m13s — a small chart of things I'm building</title>
+<meta name="description" content="Personal projects, experiments and tools.">
+<meta name="robots" content="noindex">
+<meta name="m13s-theme" content="observatory">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0D12'/%3E%3Cpath d='M8 25V8l8 10 8-10v17' fill='none' stroke='%23FFD9A0' stroke-opacity='.55' stroke-width='1.4'/%3E%3Cg fill='%23FFD9A0'%3E%3Ccircle cx='8' cy='25' r='2.4'/%3E%3Ccircle cx='8' cy='8' r='2.6'/%3E%3Ccircle cx='16' cy='18' r='3'/%3E%3Ccircle cx='24' cy='8' r='2.6'/%3E%3Ccircle cx='24' cy='25' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --night: #0B0D12;
+    --text: #E8E6E1;
+    --starlight: #FFD9A0;
+    --muted: #9AA0AB;
+    --nebula: #7FB2FF;
+    --line: rgba(255, 255, 255, .09);
+    --panel: rgba(11, 13, 18, .72);
+    --display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--night); color: var(--text); }
+  body { font-family: var(--sans); font-size: 17px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 22px 24px 48px; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--nebula); outline-offset: 3px; border-radius: 6px; }
+
+  header { display: flex; align-items: center; gap: 10px; }
+  header .name { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -.01em; text-decoration: none; }
+  header .coords { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .hero { text-align: center; padding: 9vh 0 6vh; }
+  .mark { width: min(240px, 56vw); height: auto; display: block; margin: 0 auto; overflow: visible; }
+  .mark .lines { stroke: var(--starlight); stroke-opacity: .55; stroke-width: 1.5; fill: none; }
+  .mark .stars circle { fill: var(--starlight); }
+  .mark .halo { fill: none; stroke: var(--starlight); stroke-opacity: .3; }
+  h1 { font-family: var(--display); font-weight: 500; font-size: clamp(44px, 9vw, 72px); letter-spacing: -.035em; line-height: 1; margin-top: 28px; }
+  .tag { color: var(--muted); font-size: 18px; margin-top: 12px; }
+
+  section { margin-top: 44px; }
+  h2 { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .list { list-style: none; padding: 0; }
+  .list a { display: grid; grid-template-columns: 10px 1fr auto; gap: 2px 14px; align-items: baseline; padding: 16px 12px; margin: 0 -12px; border-top: 1px solid var(--line); text-decoration: none; border-radius: 8px; transition: background .2s; }
+  .list li:last-child a { border-bottom: 1px solid var(--line); }
+  .list a:hover { background: rgba(255, 217, 160, .05); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--starlight); box-shadow: 0 0 10px rgba(255, 217, 160, .6); align-self: center; }
+  .title { font-size: 18px; font-weight: 500; }
+  .list a:hover .title { color: var(--starlight); }
+  .state { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+  .state.public { color: var(--starlight); }
+  .state.private { color: var(--muted); }
+  .state.code { color: var(--nebula); }
+  .blurb { grid-column: 2 / 4; color: var(--muted); font-size: 15px; max-width: 60ch; }
+  .host { grid-column: 2 / 4; font-family: var(--mono); font-size: 12px; color: var(--nebula); }
+  .else a { padding: 12px 12px; }
+  .else .title { font-size: 16px; }
+  .else .dot { width: 5px; height: 5px; background: var(--nebula); box-shadow: none; }
+
+  footer { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration-color: rgba(154, 160, 171, .4); text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mark .lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s .2s ease-out forwards; }
+    .mark .stars circle { opacity: 0; animation: appear .5s ease-out forwards; }
+    .mark .stars circle:nth-child(1) { animation-delay: .1s; }
+    .mark .stars circle:nth-child(2) { animation-delay: .4s; }
+    .mark .stars circle:nth-child(3) { animation-delay: .75s; }
+    .mark .stars circle:nth-child(4) { animation-delay: 1.05s; }
+    .mark .stars circle:nth-child(5) { animation-delay: 1.35s; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { padding: 18px 18px 40px; }
+    header .coords { display: none; }
+    .hero { padding: 7vh 0 3vh; }
+    .list a { grid-template-columns: 8px 1fr auto; gap: 2px 10px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <svg width="24" height="24" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 70V12l26 34 26-34v58" fill="none" stroke="#FFD9A0" stroke-opacity=".6" stroke-width="4"/><g fill="#FFD9A0"><circle cx="14" cy="70" r="7"/><circle cx="14" cy="12" r="8"/><circle cx="40" cy="46" r="9"/><circle cx="66" cy="12" r="8"/><circle cx="66" cy="70" r="7"/></g></svg>
+    <a class="name" href="/">m13s</a>
+    <span class="coords" title="Position of the M13 cluster in the sky">RA 16h 41m · Dec +36° 28′</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <svg class="mark" viewBox="0 0 200 170" role="img" aria-label="The m13s logo: the letter M drawn as a constellation of five stars">
+        <g class="lines"><path d="M30 150V22l70 85 70-85v128" pathLength="1"/></g>
+        <circle class="halo" cx="100" cy="107" r="15"/>
+        <g class="stars"><circle cx="30" cy="150" r="5"/><circle cx="30" cy="22" r="6.5"/><circle cx="100" cy="107" r="8"/><circle cx="170" cy="22" r="6.5"/><circle cx="170" cy="150" r="5"/></g>
+      </svg>
+      <h1>m13s</h1>
+      <p class="tag">A small chart of things I'm building.</p>
+    </div>
+
+    <section aria-labelledby="h-here">
+      <h2 id="h-here">On this domain</h2>
+      <ul class="list" id="onDomain"></ul>
+    </section>
+
+    <section aria-labelledby="h-else">
+      <h2 id="h-else">Elsewhere</h2>
+      <ul class="list else" id="elsewhere"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> m13s</span>
+    <span>Backdrop: <a href="https://en.wikipedia.org/wiki/Messier_13" target="_blank" rel="noopener">M13, the great cluster in Hercules</a></span>
+  </footer>
+</div>
+
+<script src="/projects.js"></script>
+<script>
+  const STATE = { public: "open", private: "private", code: "source" };
+  const host = u => u.replace(/^https?:\/\//, "").replace(/^github\.com\/[^/]+\//, "github / ");
+  function render(id, items, full) {
+    const ul = document.getElementById(id);
+    for (const p of items) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+      const dot = document.createElement("span"); dot.className = "dot"; dot.setAttribute("aria-hidden", "true");
+      const t = document.createElement("span"); t.className = "title"; t.textContent = p.name;
+      const s = document.createElement("span"); s.className = "state " + p.access; s.textContent = STATE[p.access] || p.access;
+      a.append(dot, t, s);
+      if (full) { const b = document.createElement("span"); b.className = "blurb"; b.textContent = p.blurb; a.append(b); }
+      const h = document.createElement("span"); h.className = "host"; h.textContent = host(p.url);
+      a.append(h);
+      li.append(a); ul.append(li);
+    }
+  }
+  render("onDomain", M13S.onDomain, true);
+  render("elsewhere", M13S.elsewhere, false);
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // The M13 cluster: turns slowly; one still frame under reduced motion; paused on hidden tabs.
+  (function () {
+    const c = document.getElementById("sky"), ctx = c.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W, H, dpr, stars = [], field = [], raf = 0;
+    const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    function init() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
+      const n = innerWidth < 600 ? 900 : 1700;
+      stars = Array.from({ length: n }, () => ({ r: Math.abs(gauss()) * .15 + Math.random() * .02, a: Math.random() * 6.283, s: Math.random() * 1.1 + .25, w: Math.random() < .2, tw: Math.random() * 6.283 }));
+      field = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() * .9 + .2, tw: Math.random() * 6.283 }));
+    }
+    function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      const cx = W * .78, cy = H * .2, R = Math.min(W, H) * 1.05, rot = reduce ? 0 : t * .000006;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * .3);
+      g.addColorStop(0, "rgba(255,217,160,.15)"); g.addColorStop(1, "rgba(255,217,160,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (const f of field) {
+        ctx.fillStyle = `rgba(200,210,230,${.22 + .18 * Math.sin(f.tw + (reduce ? 0 : t * .0008))})`;
+        ctx.fillRect(f.x * W, f.y * H, f.s * dpr, f.s * dpr);
+      }
+      for (const s of stars) {
+        const a = s.a + rot / (s.r + .05), al = .42 + .3 * Math.sin(s.tw + (reduce ? 0 : t * .0012));
+        ctx.fillStyle = s.w ? `rgba(255,214,160,${al})` : `rgba(225,232,255,${al})`;
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * s.r * R, cy + Math.sin(a) * s.r * R * .92, s.s * dpr * .6, 0, 6.283); ctx.fill();
+      }
+      if (!reduce && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    init();
+    addEventListener("resize", () => { init(); if (reduce) frame(0); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } });
+    raf = requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ The m13s.com landing page. Static files in `public/`, deployed by Cloudflare Wor
 
 ## When the owner asks to switch the theme
 
-The owner names a theme by id (`stars`, `editorial`, `terminal`, `bento`, `swiss`, and the M13 variants `editorial+`, `terminal+`, `bento+`, `swiss+`; `scripts/switch-theme.sh` with no id lists them). A `+` id lives in the folder `public/themes/<name>-plus/`.
+The owner names a theme by id (`observatory`, `stars`, `editorial`, `terminal`, `bento`, `swiss`, and the M13 variants `editorial+`, `terminal+`, `bento+`, `swiss+`; `scripts/switch-theme.sh` with no id lists them). A `+` id lives in the folder `public/themes/<name>-plus/`.
 
 1. Run `scripts/switch-theme.sh <id>`. An unknown id prints the list: ask which one was meant.
 2. Commit `public/index.html` and `public/theme.txt` with the message `Switch the home page to <id>` and push to `main`.
