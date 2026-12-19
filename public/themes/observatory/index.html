@@ -8,17 +8,20 @@
 <meta name="robots" content="noindex">
 <meta name="m13s-theme" content="observatory">
 <meta name="theme-color" content="#0B0D12">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0D12'/%3E%3Cpath d='M8 25V8l8 10 8-10v17' fill='none' stroke='%23FFD9A0' stroke-opacity='.55' stroke-width='1.4'/%3E%3Cg fill='%23FFD9A0'%3E%3Ccircle cx='8' cy='25' r='2.4'/%3E%3Ccircle cx='8' cy='8' r='2.6'/%3E%3Ccircle cx='16' cy='18' r='3'/%3E%3Ccircle cx='24' cy='8' r='2.6'/%3E%3Ccircle cx='24' cy='25' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0D12'/%3E%3Cpath d='M5 26L9 6l7 13 7-13 4 20' fill='none' stroke='%23FFB547' stroke-width='1.3'/%3E%3Cg fill='%23FFB547'%3E%3Ccircle cx='5' cy='26' r='2.2'/%3E%3Ccircle cx='9' cy='6' r='2.4'/%3E%3Ccircle cx='16' cy='19' r='3'/%3E%3Ccircle cx='23' cy='6' r='2.4'/%3E%3Ccircle cx='27' cy='26' r='2.2'/%3E%3C/g%3E%3C/svg%3E">
 <style>
+  @font-face { font-family: "Outfit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/outfit-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/outfit-latin-500-normal.woff2") format("woff2"); }
   :root {
     --night: #0B0D12;
     --text: #E8E6E1;
     --starlight: #FFD9A0;
     --muted: #9AA0AB;
+    --amber: #FFB547;
     --nebula: #7FB2FF;
     --line: rgba(255, 255, 255, .09);
     --panel: rgba(11, 13, 18, .72);
-    --display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   }
@@ -31,16 +34,17 @@
   a:focus-visible { outline: 2px solid var(--nebula); outline-offset: 3px; border-radius: 6px; }
 
   header { display: flex; align-items: center; gap: 10px; }
-  header .name { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -.01em; text-decoration: none; }
+  header .name { font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: -.01em; text-decoration: none; }
   header .coords { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
-  .hero { text-align: center; padding: 9vh 0 6vh; }
-  .mark { width: min(240px, 56vw); height: auto; display: block; margin: 0 auto; overflow: visible; }
-  .mark .lines { stroke: var(--starlight); stroke-opacity: .55; stroke-width: 1.5; fill: none; }
-  .mark .stars circle { fill: var(--starlight); }
-  .mark .halo { fill: none; stroke: var(--starlight); stroke-opacity: .3; }
-  h1 { font-family: var(--display); font-weight: 500; font-size: clamp(44px, 9vw, 72px); letter-spacing: -.035em; line-height: 1; margin-top: 28px; }
-  .tag { color: var(--muted); font-size: 18px; margin-top: 12px; }
+  .hero { padding: 11vh 0 7vh; }
+  .lockup { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vw, 34px); }
+  .mark { width: clamp(96px, 20vw, 170px); height: auto; display: block; overflow: visible; flex: none; }
+  .mark .lines { stroke: var(--amber); stroke-opacity: .85; stroke-width: 1.8; fill: none; stroke-linejoin: round; }
+  .mark .stars circle { fill: var(--amber); }
+  .mark .halo { fill: none; stroke: var(--amber); stroke-opacity: .35; stroke-width: 1; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(56px, 13vw, 124px); letter-spacing: -.02em; line-height: .9; color: var(--text); }
+  .tag { color: var(--muted); font-size: 18px; margin-top: 26px; text-align: center; }
 
   section { margin-top: 44px; }
   h2 { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
@@ -79,7 +83,7 @@
     body { font-size: 16px; }
     .wrap { padding: 18px 18px 40px; }
     header .coords { display: none; }
-    .hero { padding: 7vh 0 3vh; }
+    .hero { padding: 8vh 0 3vh; }
     .list a { grid-template-columns: 8px 1fr auto; gap: 2px 10px; }
   }
 </style>
@@ -88,19 +92,22 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
-    <svg width="24" height="24" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 70V12l26 34 26-34v58" fill="none" stroke="#FFD9A0" stroke-opacity=".6" stroke-width="4"/><g fill="#FFD9A0"><circle cx="14" cy="70" r="7"/><circle cx="14" cy="12" r="8"/><circle cx="40" cy="46" r="9"/><circle cx="66" cy="12" r="8"/><circle cx="66" cy="70" r="7"/></g></svg>
+    <svg width="30" height="26" viewBox="-8 -8 133 110" aria-hidden="true"><path d="M0 94L16 0L58 60L100 0L117 94" fill="none" stroke="#FFB547" stroke-opacity=".85" stroke-width="5" stroke-linejoin="round"/><g fill="#FFB547"><circle cx="0" cy="94" r="8"/><circle cx="16" cy="0" r="9"/><circle cx="58" cy="60" r="11"/><circle cx="100" cy="0" r="9"/><circle cx="117" cy="94" r="8"/></g></svg>
     <a class="name" href="/">m13s</a>
     <span class="coords" title="Position of the M13 cluster in the sky">RA 16h 41m · Dec +36° 28′</span>
   </header>
 
   <main>
     <div class="hero">
-      <svg class="mark" viewBox="0 0 200 170" role="img" aria-label="The m13s logo: the letter M drawn as a constellation of five stars">
-        <g class="lines"><path d="M30 150V22l70 85 70-85v128" pathLength="1"/></g>
-        <circle class="halo" cx="100" cy="107" r="15"/>
-        <g class="stars"><circle cx="30" cy="150" r="5"/><circle cx="30" cy="22" r="6.5"/><circle cx="100" cy="107" r="8"/><circle cx="170" cy="22" r="6.5"/><circle cx="170" cy="150" r="5"/></g>
-      </svg>
-      <h1>m13s</h1>
+      <div class="lockup">
+        <svg class="mark" viewBox="-14 -14 145 122" role="img" aria-label="The m13s logo: the letter M drawn as a constellation of five stars">
+          <defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <g class="lines"><path d="M0 94L16 0L58 60L100 0L117 94" pathLength="1"/></g>
+          <circle class="halo" cx="58" cy="60" r="10.5"/>
+          <g class="stars" filter="url(#glow)"><circle cx="0" cy="94" r="4.2"/><circle cx="16" cy="0" r="4.8"/><circle cx="58" cy="60" r="6.2"/><circle cx="100" cy="0" r="4.8"/><circle cx="117" cy="94" r="4.2"/></g>
+        </svg>
+        <h1>m13s</h1>
+      </div>
       <p class="tag">A small chart of things I'm building.</p>
     </div>
 
