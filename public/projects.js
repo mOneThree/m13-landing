@@ -11,6 +11,14 @@ window.M13S = {
       blurb: "EMBA Cohort 8 (AUC Onsi Sawiris School of Business) shares photos and videos from 2025–26 for the graduation video."
     },
     {
+      name: "EMBA Pitch Coach",
+      short: "Pitch coach",
+      slug: "pitch",
+      url: "https://pitch.m13s.com",
+      access: "private",
+      blurb: "Coaching for the EMBA Entrepreneurial Management videos: research, outline and feedback on recorded pitches. For the class only."
+    },
+    {
       name: "EARM Quick Check",
       short: "EARM",
       slug: "earm",
